@@ -29,6 +29,14 @@
   exactly the forms a 1.0 writer emits. Three forms that no writer emits stop being read: the
   value-dictionary header trailer without its rank-table key, a path-statistics record that ends
   before its page-key bitmap length, and number-region encodings 0 and 1.
+
+- Correct the promotion condition of the [MEM](MEM-memory-pool.md) chapter preamble and of the
+  Gap/note of [VER-201](VER-versioning-bitemporal.md#ver-201--timestamp-precision-and-persistence):
+  both now stay below `enforced` until a passing default-lane result is attributed to them
+  (CONV-102), not until the trace tooling of CONV-104 records one. That tool reads sources and
+  configuration, never test results, so the condition it was given could never be met. No
+  requirement text and no status changes.
+
 - Add [CONV-401](CONV-conventions.md#conv-401--requirement-references) to
   [CONV-406](CONV-conventions.md#conv-406--requirement-derived-test-selection): the forms in which
   tests and code cite a requirement, the traceability report of `spec_trace.py`, the class of the
