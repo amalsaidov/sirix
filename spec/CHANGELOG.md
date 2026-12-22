@@ -29,6 +29,11 @@
   exactly the forms a 1.0 writer emits. Three forms that no writer emits stop being read: the
   value-dictionary header trailer without its rank-table key, a path-statistics record that ends
   before its page-key bitmap length, and number-region encodings 0 and 1.
+- Add [NATIVE-502 to NATIVE-507](NATIVE-embedded-c-api.md#25-shared-library-build-artifact), the
+  build artifact of the native library on Linux x64: an independent target, the pinned toolchain,
+  dependencies and CPU target, the exported-symbol inventory with the ABI 0 preview identity, a
+  binary without host paths or unreviewed dependencies, the package manifest, and loadability with
+  the engine probe. The runtime requirements NATIVE-101 to NATIVE-501 are unchanged.
 
 - Add [NATIVE-508](NATIVE-embedded-c-api.md#native-508--shipped-executables-contain-no-build-host-path).
   A shipped native executable contains no path of the host that built it, and creating its logging
